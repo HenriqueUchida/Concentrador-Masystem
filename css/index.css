@@ -1,33 +1,208 @@
+/* --- Variáveis de Estilo --- */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-body: #f8fafc;
+    --bg-sidebar: #1e293b;
+    --text-main: #334155;
+    --text-light: #f8fafc;
+    --white: #ffffff;
+    --border-color: #e2e8f0;
+    --transition: all 0.3s ease;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* --- Reset e Fontes --- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-li{
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Layout Principal --- */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar (Menu Lateral) --- */
+#menu-lateral {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.menu-header {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+}
+
+.lista-menu {
     list-style: none;
+    padding: 1rem 0;
 }
 
-a{
+.lista-menu li a {
+    display: block;
+    padding: 0.8rem 1.5rem;
+    color: #cbd5e1;
     text-decoration: none;
-    color: black;
+    transition: var(--transition);
+    border-left: 4px solid transparent;
 }
 
-main {
-    display: grid;
-    grid-template-columns: 1fr 5fr;
-    
+.lista-menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    border-left-color: var(--primary-color);
+}
+
+/* --- Conteúdo Principal --- */
+.conteudo {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
 }
 
 #titulo {
-    grid-column: span 2;
-    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1rem;
 }
 
-/* #menu-de-opcoes {
-    background-color: brown;
+#titulo h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: var(--bg-sidebar);
 }
 
-#conteudo {
-    background-color: aquamarine;
-} */
+/* --- Estilização do Formulário Dinâmico --- */
+#conteudo-dinamico {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.sub-titulo {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+
+form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 500px;
+}
+
+form div {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Selects e Inputs */
+select, input[type="date"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1f5f9;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus, input:focus {
+    border-color: var(--primary-color);
+    background-color: var(--white);
+}
+
+/* Container de Datas (Lado a Lado) */
+#container-datas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Botão Customizado */
+.botao {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.botao:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* --- Botão Hamburguer (Mobile) --- */
+.btn-menu {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1100;
+    background: var(--bg-sidebar);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .btn-menu {
+        display: block;
+    }
+
+    #menu-lateral {
+        position: fixed;
+        left: -260px;
+        height: 100vh;
+    }
+
+    #menu-lateral.aberto {
+        left: 0;
+    }
+
+    .conteudo {
+        padding: 4rem 1rem 1rem 1rem;
+    }
+
+    #container-datas {
+        grid-template-columns: 1fr;
+    }
+}
