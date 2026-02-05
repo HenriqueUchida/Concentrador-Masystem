@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mysql:8.0.45-debian
+    volumes:
+      - db_data:/var/lib/mysql
+    container_name: masystem_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: ./back
+    volumes:
+      - ./back:/app
+      - /app/node_modules
+    command: npm start
+    container_name: backend_concentrador_masystem
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_ROOT_PASSWORD}
+
+  frontend:
+    build: ./front
+    volumes:
+      - ./front:/usr/share/nginx/html
+    container_name: frontend_concentrador_masystem
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+volumes:
+  db_data:
